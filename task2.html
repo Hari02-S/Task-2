@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Login Page</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('bg1.jpg') no-repeat center/cover;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 0;
+}
+
+.login-container {
+  position: relative;
+  z-index: 1;
+  width: 350px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  color: white;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.login-header h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.login-header p {
+  font-size: 14px;
+  color: #ddd;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
+
+input::placeholder {
+  color: #eee;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  transform: scale(1.05);
+}
+
+.forgot-password,
+.signup-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+a {
+  color: #aab6ff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.social-login {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.social-login p {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #ddd;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-icons img {
+  width: 35px;
+  height: 35px;
+  padding: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: 0.3s;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+  background: rgba(255,255,255,0.4);
+}
+
+/* Message Styling */
+.message {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+  <div class="login-header">
+    <h1>Welcome Back!</h1>
+    <p>Login to continue</p>
+  </div>
+
+  <form id="loginForm">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter your password">
+    </div>
+
+    <button class="login-btn">Login</button>
+  </form>
+
+  <div class="message" id="messageBox"></div>
+
+  <div class="forgot-password">
+    <a href="#">Forgot Password?</a>
+  </div>
+
+  <div class="social-login">
+    <p>Or login using</p>
+    <div class="social-icons">
+      <a href="#"><img src="https://img.icons8.com/color/48/google-logo.png"></a>
+      <a href="#"><img src="https://img.icons8.com/color/48/microsoft.png"></a>
+      <a href="#"><img src="https://img.icons8.com/ios-glyphs/48/github.png"></a>
+    </div>
+  </div>
+
+  <div class="signup-link">
+    Don’t have an account? <a href="#">Sign Up</a>
+  </div>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let messageBox = document.getElementById("messageBox");
+
+  // Email pattern
+  let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Validation
+  if (email === "" || password === "") {
+    messageBox.style.color = "red";
+    messageBox.innerText = "All fields are required!";
+  }
+  else if (!emailPattern.test(email)) {
+    messageBox.style.color = "red";
+    messageBox.innerText = "Invalid email format!";
+  }
+  else {
+    // Hardcoded credentials
+    let validEmail = "harism0220@gmail.com";
+    let validPassword = "12345";
+
+    if (email === validEmail && password === validPassword) {
+      messageBox.style.color = "lightgreen";
+      messageBox.innerText = "Login Successful!";
+    } else {
+      messageBox.style.color = "red";
+      messageBox.innerText = "Password incorrect!";
+    }
+  }
+});
+</script>
+
+</body>
+</html>
